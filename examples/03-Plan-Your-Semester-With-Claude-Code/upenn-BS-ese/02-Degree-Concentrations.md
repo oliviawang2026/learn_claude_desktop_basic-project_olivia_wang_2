@@ -1,6 +1,6 @@
 # Penn Engineering EE Degree Concentrations
 
-> FROM: https://www.ese.upenn.edu/academics/undergraduate/electrical-engineering-major/ee-degree-concentrations/
+> Source: https://www.ese.upenn.edu/academics/undergraduate/electrical-engineering-major/ee-degree-concentrations/
 > Students may only pursue **one Concentration**. Students who are submatriculating MUST meet all concentration requirements BEFORE obtaining their undergraduate degree.
 
 ---
