@@ -5,3 +5,7 @@ A hands-on course for learners who already know the web version of Claude (claud
 ## 01-Download-and-Install-Claude-Desktop
 
 Your starting point. We compare Claude Desktop with the web version — desktop wins on local files and native polish, web wins on multi-window work and always-latest updates. Then you install the app, sign in with an email code, find the three core entry points (Chat, Projects, Code), and switch your default model to Sonnet. By the end you have a working, signed-in Claude Desktop ready for the lessons ahead.
+
+## 02-Use-Claude-Code-In-Claude-Desktop
+
+Where Claude Desktop actually outclasses the web version. You clone this repo, open it in the **Code** tab as a Local session, and learn every knob on the session bar — Local vs. Remote, folder, branch, worktree, Accept edits modes, model. Then you fire the `/learn-claude-code-in-claude-desktop` slash command and let a custom skill tour you through the official docs. Along the way you learn to read the usage dashboard so quota limits stop ambushing you.
