@@ -1,330 +1,323 @@
-# Lesson 02 - Use Claude Code in Claude Desktop
+# Lesson 03 - Plan Your Semester With Claude Code
 
-> Use this repo as your sandbox. Open it in Claude Desktop's **Code** tab, fire off the slash command `/learn-claude-code-in-claude-desktop`, and let Claude itself walk you through the official docs while you click around.
-
-![Code tab main view](./img/02-Use-Claude-Code-In-Claude-Desktop/02-Use-Claude-Code-In-Claude-Desktop-01.png)
+> In Lesson 01 you installed Claude Desktop. In Lesson 02 you learned how to open a Code session and fire a slash command. This lesson is where we finally put Claude Code to work on something that's **actually hard** — planning a real college student's course load for next semester — while sneaking in the bigger lesson: **how to do information work with AI in general.**
 
 ---
 
 ## Overview
 
-In Lesson 01 you got Claude Desktop installed and learned to spot the Chat, Projects, and Code entry points. This lesson is where we finally crack open that third one — **Code** — the one that looks the most intimidating on the sidebar.
+The first two lessons were mostly about pointing at buttons and getting comfortable with the interface. That's useful, but it doesn't make you good at this. The real point of Claude Desktop isn't "chatting with an AI in a slightly fancier window" — it's the Code tab, where Claude actually **reads files on your machine and writes new ones back**. That's the part we're going to exercise today.
 
-Don't let the name spook you. "Code" in Claude Desktop isn't narrowly "write me a Python script." It's the GUI shell for **Claude Code**, Anthropic's command-line AI coding agent. Translation: you don't open a terminal, you don't memorize commands. You point Claude at a folder on your hard drive and it can read, edit, and create files in that folder for you. That's it. Whether the folder holds Python or a pile of meeting notes is up to you.
+So what do we have it do? We picked something that should hit close to home for anybody who's been to college: **picking your courses for next semester.**
 
-This lesson is fully hands-on. You'll clone this repo, point Claude Desktop's Code tab at it, fire off a slash command we wrote for you, and let Claude play the role of your personal tour guide for the rest of Claude Code's features.
+Why this? Because it's nothing like "open the catalog and check a few boxes." Real course selection has to balance **the school's official requirements, your major's track, the classes you've already taken, your career goals, and the actual course pool open to you next term** — all at once. And to make it worse, **your own goals are usually fuzzier than you think**, **course titles routinely mislead you about what's actually taught**, and you're constantly making trade-offs between hard graduation requirements, your GPA, and what you actually want to learn. It's exactly the kind of problem — many inputs, many constraints, many decision points, and a strong risk of fooling yourself — that AI can actually help with, and where Claude Code's edge over the chat box really shows.
+
+But here's the meta-point: **this lesson is titled "plan your semester," but what it's really teaching is a methodology for using AI to do information work.** Course planning is just the vehicle. The same four moves you'll see today work for picking a grad program, mapping out a job-search campaign, organizing research for a thesis, scoping a product launch — anything that looks like "messy inputs → reasoned decision → structured deliverables."
 
 ## Learning Objectives
 
-A lot of folks freeze the first time they open Code tab. Not because it's actually hard — but because the setup screen throws **a handful of choices at you all at once**: Local or Remote? Which folder? Which branch? Worktree on or off? What's "Accept edits"? Each switch looks like an "advanced setting," but in reality you'll keep the defaults 90% of the time. This lesson's whole job is to demystify that setup bar so you can spin up a session in 10 seconds the next time.
+No matter what information task you're doing, the real method boils down to **four steps**. We're going to walk through all four using course planning as the example:
 
-By the end of this lesson, you will:
+1. **Define your information** — what *categories* of information does this decision actually need? Which ones are not optional?
+2. **Prepare your information** — in **what form and what quality** should that information get to the AI? One sentence in chat vs. a tidy document is the difference between garbage and gold coming back.
+3. **Specify your output** — what should the AI **produce**? A one-paragraph answer? A decision report? A whole set of structured documents you can hand off?
+4. **Decision logic** — how does the AI reason from input to output? **What's the framework?** Did the AI make it up on the fly, or did you (or an actual domain expert) think it through ahead of time?
 
-1. Open a brand-new **Local Code session** in Claude Desktop, pointed at any folder on your computer
-2. Read every option on the session bar — Local vs. Remote, folder, branch, worktree, accept edits, model — and know which default to pick
-3. Use **slash commands** to fire pre-canned skills instead of typing a five-sentence prompt every time
-4. Read the **usage dashboard** in the lower-right so you know how much of your quota is left — no more "wait, why is Claude suddenly slow?" surprises
+By the end of this lesson you'll:
+
+1. Understand why **prepared inputs matter more than the prompt itself**
+2. Know how to use a **pre-defined skill** (`/course-advisor`) to run a complex, multi-step analysis end to end
+3. Have seen what a **professional, structured, advisor-worthy course plan** actually looks like when it comes out of a real run
+4. Be able to **transfer the four-step method** to your own next information project
 
 ## Prerequisites
 
-- You finished **Lesson 01** — Claude Desktop is installed and you can sign in
-- A GitHub account (you'll clone or import this repo)
-- **Git** installed locally (macOS usually ships with it; on Windows grab [Git for Windows](https://git-scm.com/download/win))
-- You know how to run `git clone` in a terminal, or you're comfortable with a GUI client like GitHub Desktop
+- You finished **Lesson 01 and Lesson 02** and are comfortable opening a Local Code session in Claude Desktop
+- You've cloned this repo and switched to the `03-Plan-Your-Semester-With-Claude-Code` branch (the skill we use today only exists on this branch)
+- Recommended: **Claude Opus** with extended thinking, since this is a heavy multi-step reasoning task. Sonnet works too if your quota is tight
 
 ## What You'll Build
 
-A local clone of this repo, a working Claude Code session pointed at it, and a conversation where you type `/learn-claude-code-in-claude-desktop`, Claude loads three official reference docs, lays out a learning checklist, and asks you where you want to start. By the time you finish, you'll have the full muscle memory for the core Claude Code in Claude Desktop loop.
+A complete run of the `/course-advisor` skill against a real anonymized UPenn EE sophomore case study — and a full set of **structured planning documents** as the output: a decision report, a student profile, a candidate course pool, an AI-era course reference analysis, and a draft email to the academic advisor. By the time you finish, you'll know what "AI can actually do this for me" looks like in practice — not in a demo video.
 
 ---
 
 ## Exercises
 
-### Exercise 1: Get this repo onto your computer
+### Exercise 1: Meet the `/course-advisor` skill
 
-**Goal:** Get a local copy of this repo so Claude Desktop has something to point at.
+**Goal:** Before you run anything, understand that the skill you're about to fire **is not just a prompt**. It's a **domain expert packaged as an AI agent.**
 
-**What to do:**
+**What this skill is:**
 
-You've got two options. **Go with Option B** if you have any plans to save your own notes or edits.
+Sitting in [.claude/skills/course-advisor/SKILL.md](.claude/skills/course-advisor) is a skill called `course-advisor`. Its single job: **help a student make a course-selection decision.**
 
-**Option A — Just clone it (fine if you only plan to read along):**
+But it doesn't *just* "have the AI take a guess at what looks good." It's an **academic advisor's years of experience** — which inputs absolutely must be nailed down first, when to push the student to email their actual advisor, how to judge whether a course is still worth your time in the AI era, how to coax goals out of a student who hasn't quite figured out their own — all **distilled and bottled** into an AI agent. You fire `/course-advisor`, and that experience takes the wheel for the rest of the conversation, running a strict process from beginning to end.
 
-1. Open a terminal (Terminal / iTerm on macOS, PowerShell on Windows).
-2. `cd` into wherever you keep code projects, e.g. `cd ~/Documents/GitHub`.
-3. Run: `git clone https://github.com/MacHu-GWU/learn_claude_desktop_basic-project.git`
-4. Run: `cd learn_claude_desktop_basic-project`
+**Its core idea: split the input into four buckets**
 
-**Option B — Fork it to your own GitHub first, then clone (recommended):**
+This is the skeleton the whole skill hangs on. It asks the student to provide (or pulls out of the conversation) these four categories of information:
 
-1. Open the original repo in your browser and hit the **Fork** button in the top-right (or use GitHub's **Import repository** if you want a clean copy without the fork relationship).
-2. On your forked repo, click the **Code** button to grab your own git URL.
-3. Clone *your* copy: `git clone https://github.com/<your-username>/learn_claude_desktop_basic-project.git`
+1. **Profile** — school, major, enrollment and expected graduation dates, current standing, career goals, secondary goals (chasing GPA? chasing real skills?), location
+2. **Degree Requirements** — the school's official major-specific course guide and hard requirements
+3. **Completed Courses** — every course the student has taken so far
+4. **Course Pool** — every course they could plausibly take next term (or in the near future), with descriptions
 
-**Why Option B is worth the extra 30 seconds:** Once you start chatting with Claude, you'll probably want to scribble notes, commit a tweak here and there, or save a milestone. Having your own copy means you can push changes whenever you want — no "I don't have write access" headaches later.
+> **Key insight:** This four-way split isn't specific to course planning. It's the **general shape of any "make a plan based on where you are" decision**: who you are + what the rules are + how far you've gotten + what your next moves could be. Picking courses is just one concrete instance of that pattern.
 
-**What you'll notice:**
+**What the skill does with all that:**
 
-There's a `.claude/` folder in the repo. That's the magic ingredient — it's how Claude Code knows this repo has custom skills bundled with it. The commands you'll see in a minute when you type `/` mostly come from there.
+Once it has the four buckets, the AI:
 
-> **Key insight:** Clone it somewhere **you'll remember** — Desktop, Documents/GitHub, whatever works. You'll need to point Claude Desktop at that folder in a couple minutes, and digging through Finder looking for it kills the momentum.
+- Runs the advisor's **analysis and decision framework**, working backward from the student's **career goal** to figure out what each candidate course is actually worth
+- Applies an AI-era judgment criterion most human advisors miss — **can this course be self-taught with AI** (no expensive lab gear required)? If yes, its "must take it in a classroom" weight drops
+- Optimizes under real constraints (prereqs, scheduling, units, balance)
+- **Flags what it's uncertain about** and even drafts an email to the academic advisor to confirm those points
+- Calls out where the student might be **misreading** something — like a course whose name sounds nothing like what's actually taught in it
+- Finally produces a **full bundle of structured deliverables** — a decision report plus several supporting documents
 
----
-
-### Exercise 2: Open the Code tab and get ready for a new session
-
-**Goal:** Get comfortable with the Code tab layout and open the "pick a folder" dialog.
-
-![Code tab main view](./img/02-Use-Claude-Code-In-Claude-Desktop/02-Use-Claude-Code-In-Claude-Desktop-01.png)
-
-**Walk the screenshot with me:**
-
-- **The `</> Code` tab in the top-center** (red box) — this is home base for the whole lesson. Don't accidentally click `Chat` or `Cowork` next to it.
-- **`+ New session` in the top-left sidebar** (red box) — every fresh conversation starts here.
-- Below that, the sidebar lists **Routines** (scheduled tasks — that's Lesson 03's topic), **Customize**, and **More**. Just remember where they live for now; we're not opening them today.
-- **The `Open folder...` popover in the middle** (red box) — this appears after you hit `+ New session` and asks you to pick a folder on your machine. There's also a **Recent** list of folders you've used before.
-- **`Local` button in the lower-left** (red box) — controls *where* the session runs. We'll dig into this in Exercise 3; just notice it's there.
-- **The `Select folder...` button** (red box) — pops up the OS-native file picker so you can browse to your folder.
-
-**What is the Code tab, really?**
-
-Claude Code started life as a **command-line tool** — a CLI you'd run from Terminal. Claude Desktop packages that same engine inside a graphical interface and parks it on this tab. The fundamental difference between Code tab and Chat tab is this: **a Code session is bound to a specific folder on your computer.** Claude can read every file in that folder, edit them, and create new ones. That's why the very first thing it asks you is to pick a folder.
-
-**What to do:**
-
-1. Open Claude Desktop and click the **Code** tab at the top.
-2. Click **+ New session** in the left sidebar.
-3. The folder picker shows up. You'll see a **Recent** list (probably empty if this is your first time on this repo) and a **Select folder...** button at the bottom.
-4. Click **Select folder...**, navigate to wherever you cloned `learn_claude_desktop_basic-project`, and pick that folder.
-
-> **Key insight:** Every Code session is **glued to one folder**. Want to switch projects? Start a new session — there's no "change folder mid-conversation" option.
+> **Key insight:** This is why "course planning is just the vehicle." The pattern — *package a domain expert → run a process → output structured deliverables* — works for any complex personal decision. Picking grad programs, scoping a job search, planning a research project — same pattern, different skill.
 
 ---
 
-### Exercise 3: Configure the session and hit enter
+### Exercise 2: Read the real case study's inputs (four documents)
 
-**Goal:** Set every option in the session bar to its right value, then start the session.
+**Goal:** Before you run anything, see what a **decent input package looks like.** This is the part most people skip, and it's why most AI sessions return mush.
 
-![Session configuration bar](./img/02-Use-Claude-Code-In-Claude-Desktop/02-Use-Claude-Code-In-Claude-Desktop-02.png)
+**About the case (anonymized):**
 
-Once you've picked a folder, a whole row of configuration controls appears under the input box. Each one is a button that changes how the session behaves. We'll go through them one red box at a time — read the explanation, then make the setting.
+We've put together a real student case with the name and identifying details scrubbed. The short version: he's a **University of Pennsylvania (UPenn) Engineering, Electrical Engineering (EE) major, freshman heading into sophomore year**. Pure EE career paths are narrow (mostly semiconductor / hardware), and he wants to position himself at the EE + software + AI/ML intersection. He also has a real cleanup problem — freshman year he leaned into Mechanical Engineering coursework based on his initial interests, and now needs to course-correct back to the EE main track.
 
-#### 3.1 `Local` (lower-left red box) — Local session vs. Remote session
+The four documents below are exactly the "four buckets" filled in:
 
-In the lower-left corner you'll see **Local** (you can also flip it to Remote). For a beginner, **always pick Local**:
+#### Input 1: Profile
 
-- **Local session** — runs on **your computer**. Claude can read and write files on your hard drive. This is what we want.
-- **Remote session** — runs on **Anthropic's cloud machines**. It **cannot touch your local files**. It's useful for pure-thinking work or for running headless tasks against a GitHub repo, but it's not what we're doing today.
+[examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/01-John-Doe-UPenn-EE-Professional-Development-Plan.md](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/01-John-Doe-UPenn-EE-Professional-Development-Plan.md)
 
-> **Key insight:** Remote isn't the "better" version of Local — it's a different tool for a different job. If you want Claude to edit a file sitting on your desktop, you need Local. Period.
+In a nutshell (but go read it yourself): student basics + a polished "professional development plan" framing his career goal as a three-layer structure (EE foundation + software + AI/ML), with target companies, target role types, what he's *not* interested in, and a frank self-assessment of his freshman-year miss-step.
 
-**Setting:** Confirm this reads `Local`.
+> **Key insight:** This document **didn't exist when he started.** He had a few long conversations with an AI about his situation, and then asked the AI to **turn those conversations into a real document**. In other words, **writing a good Profile is itself an AI-assisted task** — not something you sit down and type cold.
 
-#### 3.2 Folder button (red box, shows `learn_claude_desktop_...`)
+#### Input 2: Degree Requirements
 
-This is the folder you picked in Exercise 2. Double-check it points at the right place. Click it to repick if you grabbed the wrong one.
+[examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/02-Degree-Concentrations.md](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/02-Degree-Concentrations.md)
 
-#### 3.3 Branch button (red box, shows `02-Use-Claude-Code-In-Clau...`)
+In a nutshell: the official UPenn EE Degree Concentrations document — the available tracks (nanodevices, power & energy, signal processing, etc.) and what core + elective combinations each one requires.
 
-Claude Desktop notices the folder is a git repo and asks **which branch** to work against. The default is whatever you currently have checked out.
+> **Key insight:** This was **pulled off the school's website**, then handed to an AI to clean up into a structured markdown file. The original URL is in there for traceability, but **URLs go stale all the time** — the real win is that the information itself is now safely **landed locally** and the AI doesn't have to refetch it later.
 
-**Setting:** Open the dropdown and pick **`02-Use-Claude-Code-In-Claude-Desktop`** — the official branch for this lesson. If your clone defaulted to `main`, switch over now, or the `/learn-claude-code-in-claude-desktop` skill won't show up (it only lives on this branch).
+#### Input 3: Completed Courses
 
-> **Key insight:** In this course, each branch *is* a separate lesson. The materials, skills, and tickets for each lesson live on their own branch. Wrong branch = wrong classroom.
+[examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/03-Penn-Engineering-Freshman-Year-Completed-Courses.md](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/03-Penn-Engineering-Freshman-Year-Completed-Courses.md)
 
-#### 3.4 `worktree` toggle (red box)
+In a nutshell: every class the student finished in his freshman fall and spring — course number, title, category, and credit hours.
 
-There's a small **worktree** switch next to the branch button. Quick explainer:
+> **Key insight:** Same drill — pulled from Path@Penn / transcript screenshots and tidied up. The reason it's **clean and uniform** is so the AI can match it accurately against prereq chains and tell which tracks the student has already drifted toward.
 
-- A **git worktree** is an advanced git feature. Think of it as a "parallel universe" — same repo, but a second branch checked out into a separate folder, so you can have branch A active in your main directory and branch B active in the worktree at the same time without stepping on each other.
-- Claude Desktop's worktree switch is meant for when you want **multiple Code sessions running side by side, possibly editing the same files**. Each session gets its own worktree so they can't clobber each other.
+#### Input 4: Course Pool
 
-**Setting:** **Beginners, leave it OFF.** You're only running one session right now — there's no parallel universe to worry about. Come back to this once you're running three sessions in parallel and they start fighting.
+[examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/04-Course-Catalog-Electrical-Engineering-BSE.md](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/04-Course-Catalog-Electrical-Engineering-BSE.md)
 
-#### 3.5 `Accept edits` (lower-left red box) — three edit modes
+In a nutshell: the complete UPenn EE BSE course catalog — every available course with number, title, units, and a short description. A hundred-plus entries, long.
 
-In the lower-left is the **Accept edits** mode switch. This is Claude Code's core safety mechanism — it controls whether Claude has to **ask you before changing a file**. The three modes:
+> **Key insight:** This kind of **big list** is where AI actually shines at filtering for you. **Don't make Claude scrape it live** — it'll burn through tokens and it's unreliable. Land it locally first, in one tidy file, and Claude can think about all of it at once with a clear head.
 
-- **Ask (the default)** — Claude pops up a confirmation every time it wants to change a file. You click Approve and only then does it write. **Strongly recommended for beginners.** This is what the course will use end-to-end.
-- **Auto-accept edits** — Claude just writes the change without asking. Good for when you already trust what it's doing and don't want to be interrupted every two seconds.
-- **Plan mode** — Claude only writes a *plan* of what it would do. It will **not** touch any files. Great when you want to inspect its thinking before greenlighting anything.
+**The one sentence to take away from this exercise:**
 
-**Setting:** Leave this on **Ask**. Don't flip it to Auto just because it "sounds faster."
-
-> **Key insight:** Ask mode is your safety net. Every time Claude wants to modify a file, you get an `Approve / Reject` popup. Don't disable that until you really know what you're doing.
-
-#### 3.6 Model selector (lower-right red box, shows `Sonnet 4.6 · Medium`)
-
-This sets which model the session uses. The default is Sonnet, and we're sticking with it — it's the daily-driver pick: smart enough for almost anything, and it doesn't burn through your quota the way Opus does. You'll see Opus and Haiku in the dropdown, but we won't switch today.
-
-#### 3.7 Input box + Enter button (red boxes)
-
-- **Input box** (`Describe a task or ask a question`) — **leave it empty for now**. Exercise 4 is where we'll type into it.
-- **Enter button** (the arrow on the far right of the input) — we'll click this once we type a command in Exercise 4.
-
-**One general note:**
-
-You'll re-set this bar every time you start a brand-new session. The good news: Claude Desktop remembers your last choices, so the defaults are usually already correct the second time around.
+None of those four documents fell from the sky. The student (with AI's help) prepared each one before running anything. **Preparing the input is half the job.** If you skip it and just open a chat and say "help me pick my classes for next term," you're going to get an answer that sounds smart and is actually useless.
 
 ---
 
-### Exercise 4: Fire off a slash command
+### Exercise 3: Run `/course-advisor` end to end
 
-**Goal:** Use `/` to pop open the command menu and pick the skill we built for this course.
-
-![Typing / to trigger the command menu](./img/02-Use-Claude-Code-In-Claude-Desktop/02-Use-Claude-Code-In-Claude-Desktop-03.png)
-
-**Walk the screenshot with me:**
-
-- **The popover in the lower-left** (red box, shows `learn-claude-code-in-claude-desktop`) — this is the **command palette**. The instant you type `/` in the input, this menu shows up listing the skills you can fire. The more characters you type, the tighter it filters.
-- **`/learn-claude-code` in the input box** (red box) — note we **only typed part of the name** on purpose. The command palette does fuzzy matching, so we don't have to type the whole thing.
-- **The description bubble on the right** (large red box) — hover (or arrow-key to) a command and you get its **full description**: "Interactive guided tour for learning Claude Code inside Claude Desktop..." This is how you know what a command does before you fire it.
-- **The Enter arrow in the lower-right** (red box) — once the command is auto-completed, hit this to send.
-
-**What is a slash command?**
-
-When you type `/` in the input box, a **command palette** appears listing every skill / command available in this session. Some of those come bundled with Claude Desktop itself (`/help`, `/loop`, etc.), and some are **custom skills defined in the repo** (anything under `.claude/skills/`).
-
-Our repo defines one: `learn-claude-code-in-claude-desktop`. When you fire it, Claude automatically loads the playbook we wrote and becomes your personal tutor — you don't have to type out a giant "please act like a teacher and walk me through Claude Code" prompt every time.
+**Goal:** Take those four inputs and actually run the skill. Watch how the AI ping-pongs with you through the full process.
 
 **What to do:**
 
-1. Click into the input box (`Describe a task or ask a question`).
-2. Type a forward slash `/`. The command palette pops open immediately, listing every available skill.
-3. Keep typing: `/learn-claude-code` (**don't finish it yet**). The palette fuzzy-matches and narrows the list down to commands containing `learn-claude-code`. You'll see `learn-claude-code-in-claude-desktop` in the results.
-4. Hover or arrow-key onto that entry. The description bubble on the right tells you what the skill does.
-5. Press **Tab** (or click the entry) and the command auto-completes into the full `/learn-claude-code-in-claude-desktop`.
-6. **Now press Enter** to send.
+#### 3.1 Open the session
 
-**What you'll notice:**
+Same drill as Lesson 02: Code tab → New session → point at this repo → branch is `03-Plan-Your-Semester-With-Claude-Code` → Local mode → worktree off → Accept edits on the default `Ask` → model is **Opus** (this is a heavy task).
 
-- The command palette uses **fuzzy match**, not prefix match. Typing `learn-claude` or even `claude-code-in` will still surface the right skill.
-- Every command shows a **description bubble** on hover/select. That's your "should I actually run this?" check.
-- Commands take **arguments**. You can type the command and then a normal sentence after it — e.g. `/learn-claude-code-in-claude-desktop talk to me in english` — and the argument gets handed to Claude along with the skill.
+#### 3.2 Fire the command
 
-> **Key insight:** Slash commands are how Claude Desktop turns "I'm going to type the same long prompt every Tuesday" into "I'll just hit `/` and pick it." One keystroke, full playbook.
+In the input box, type:
+
+```
+/course-advisor
+```
+
+Hit Enter. No arguments needed.
+
+#### 3.3 Read the kickoff message
+
+Claude's first reply will lay out: what the skill does, the recommendation to run on Opus with extended thinking, how to hand information over (drop files in a folder and give the path is the cleanest way), a 7-slot intake checklist, and a "tell me when you're ready" prompt.
+
+**Don't rush to reply yet.** Read it once. The skill is doing alignment — telling you exactly what it's about to ask for so you have a chance to get your head around it before answering.
+
+#### 3.4 Hand over the inputs
+
+Now hand over the four documents by **path**. Reply with something like:
+
+```
+Here's my information — please read these:
+
+- Profile: examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/01-John-Doe-UPenn-EE-Professional-Development-Plan.md
+- Degree Requirements: examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/02-Degree-Concentrations.md
+- Completed Courses: examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/03-Penn-Engineering-Freshman-Year-Completed-Courses.md
+- Course Pool: examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/04-Course-Catalog-Electrical-Engineering-BSE.md
+
+Go ahead.
+```
+
+#### 3.5 The "disambiguation" phase
+
+Now Claude is **not** going to jump straight to recommendations. It will:
+
+- Read all four documents (you'll see `Read` tool calls fly by)
+- Surface, in **one consolidated message**, everything it's unclear about — for example, "the student says EE + software + AI, but how much long-term interest does he actually have in hardware?" or "is course XYZ being offered next term according to Path@Penn?"
+- Possibly come back with one more round of follow-ups once you answer
+
+**This is the most important part of this lesson to actually observe.** Watch how the AI **deliberately drives uncertainty out of the picture** before committing — instead of guessing and hoping.
+
+#### 3.6 The AI runs the framework
+
+Once the gaps are closed, Claude shifts into "autopilot" — running its multi-stage analysis: pulling hard requirements, cross-referencing completed coursework, scoring the course pool against the career goal, optimizing under constraints, flagging uncertainty, drafting the advisor email.
+
+You don't need to babysit this part. Let it cook.
+
+#### 3.7 Receive the structured output
+
+When it's done, Claude will **write a set of files to disk** and then summarize what's where. You'll see a stream of `Write` tool calls. This is the moment where Claude Code earns its keep over the Chat tab: **the deliverables are actual files on your hard drive**, not just text scrolling by.
 
 ---
 
-### Exercise 5: Finish the command, start the interactive lesson, and read the usage dashboard
+### Exercise 4: Read the case-study output and learn "what good looks like"
 
-**Goal:** Actually run `/learn-claude-code-in-claude-desktop`, and along the way learn to read **the little dial in the lower-right** — possibly the most important UI element nobody talks about.
+**Goal:** Walk through the already-generated output bundle. Pay attention to the **structure, density, and trade-offs** — not just the course list.
 
-![Learning checklist after firing the command](./img/02-Use-Claude-Code-In-Claude-Desktop/02-Use-Claude-Code-In-Claude-Desktop-04.png)
+A full run produces **six structured documents**. We've already shipped a reference run in the repo so you can read it cold:
 
-**Walk the screenshot with me:**
+[examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/output/](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/output/)
 
-- **The command pill at the top** (red box, shows `/learn-claude-code-in-claude-desktop talk to me in english`) — that's the command you just sent. Claude Desktop renders the slash command part as a styled "pill," with any free-text arguments attached after it.
-- **The middle area (Claude's reply)** (large red box) — Claude loaded the docs (`Read 3 files`), called out that docs 01 and 02 are duplicates, and then **generated a learning checklist** broken into Stage 1 (Getting Started), Stage 2 (Core Workflow Features), and Stage 3 (Advanced).
-- **The usage panel in the lower-right** (large red box) — Context window plus Plan usage (5-hour limit, Weekly · all models, Weekly · Claude Design, Sonnet only). This is the **usage dashboard**.
-- **The little circle icon in the very lower-right** (red box, next to `Sonnet 4.6 · Medium`) — that's the **entry point** for the usage dashboard. By default it just shows as a small dial whose color and fill reflect your usage. **Click it** and the detail panel above expands out.
+Each document plays a different role. Quick tour:
 
-**What to do:**
+#### [01-decision-report.md](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/output/01-decision-report.md) — Decision Report (the main course)
 
-1. After you hit Enter, Claude will say "Let me load the three reference docs now," then you'll see a `Read 3 files` indicator. That's it pulling in the three docs from `.claude/skills/learn-claude-code-in-claude-desktop/reference/`.
-2. Next it lays out the **learning checklist**, organized by stage:
-   - Stage 1 — Getting Started (what the Desktop app is, the three tabs, install + sign in, first session)
-   - Stage 2 — Core Workflow Features (permission modes, diff view, adding context, parallel sessions, side chat, ...)
-   - Stage 3 — Advanced (Routines / scheduled tasks, local vs. cloud, worktree, permissions, missed runs)
-3. Claude asks you: which item do you want to start with? Sequential walk-through, or jump to a specific topic?
-4. **Steer the conversation however you like.** You can say "Start at 1.1 and go in order," or "Jump straight to 2.5 parallel sessions," or "Just explain what worktree is." Total freedom.
-5. After each item, Claude will ask "Move on, or want to try it hands-on first?" — and **if you want to try it, actually try it.** Mid-lesson it might mention "you can drag and drop files into the input" — go drag one in. It might mention "Plan mode" — actually flip the switch and send a task. Watch what happens.
+In a nutshell: the **headline deliverable** for the student — recommended schedule for next term (primary plan + backup), reasoning for each course, risk callouts, and how each course maps to the career goal. **This is the one you absolutely have to read.**
 
-**The main event: reading the usage dashboard in the lower-right**
+#### [02-student-profile.md](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/output/02-student-profile.md) — Student Profile
 
-The large red box on the right of the screenshot is **the single most overlooked thing in Claude Desktop**. Click the small dial in the very lower-right (next to the model name) and the detail panel pops up with these meters:
+In a nutshell: after reading the inputs, the AI **restates its understanding of the student** in structured form. The point is to let the student verify "is this actually a faithful picture of me?" If the profile is off, every downstream decision is suspect.
 
-- **Context window** `30.7k / 200.0k (15%)` — how much of this conversation's context window you've used. You've burned 30.7k tokens in this session out of a 200k cap. When it hits ~90%, Claude auto-compacts older history. You don't have to manage this.
-- **5-hour limit** `2% · resets 4h` — your usage in the last rolling 5-hour window. Hit 100% and you'll be rate-limited until the window resets (4 hours from now).
-- **Weekly · all models** `16% · resets 2d` — usage across *all* models combined over the week. Resets in 2 days.
-- **Weekly · Claude Design** `0%` — Anthropic carves out a separate weekly bucket for premium-tier models (exactly what shows up here depends on your plan).
-- **Sonnet only** `0% · resets 2d` — a Sonnet-specific weekly bucket.
+#### [03-course-pool.md](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/output/03-course-pool.md) — Candidate Course Pool
 
-The reading rule is dead simple: **whichever meter is closest to 100% is the one that's about to bite you.**
+In a nutshell: takes the hundred-plus catalog and **filters and categorizes it down** to a few dozen candidates, each tagged with a one-line reason for making the cut. Lets you inspect the AI's "long list," not just its "final picks."
 
-**What you'll notice:**
+#### [04-course-reference.md](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/output/04-course-reference.md) — Course Reference (AI-era view)
 
-- The dashboard is **shared across all your Code sessions**. Working in repo A all morning, then switching to repo B, doesn't reset anything — it's the same quota pool.
-- Your specific quotas depend on your subscription (Pro / Max / Team / Enterprise). Learn to read **your** meters, don't worry about what someone on Reddit is bragging about.
-- **Don't panic over the Context window meter** — that's just "how full is this one conversation." It does not eat into your subscription. The Weekly / 5-hour meters are the ones that affect your plan.
+In a nutshell: for the key candidates, an **AI-era judgment** on each — what's this course actually worth in 2026? How much could you self-teach with AI? How much needs the classroom and lab? Is this one worth your tuition dollars?
 
-> **Key insight:** Build the habit of glancing at that dial before you start a new session. Knowing "I've got 30% of my weekly budget left" beats finding out mid-conversation that you've been throttled.
+#### [05-advisor-message-draft.md](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/output/05-advisor-message-draft.md) — Email Draft to Academic Advisor
 
-**About the icons in the upper-right of the screenshot:**
+In a nutshell: a **send-ready** English email listing every question the AI couldn't resolve on its own and needs the school to confirm. Student literally just changes the salutation and hits send.
 
-You'll spot a few unlabeled icons (notepad, sidebar toggle) in the upper-right. **We deliberately didn't break those down** — they're harmless to click, and the fastest way to learn a new tool is to poke around. Go explore them yourself after you finish the checklist. You're not going to break anything.
+#### [assumptions-and-uncertainties.md](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/output/assumptions-and-uncertainties.md) — Assumptions and Uncertainties
+
+In a nutshell: an **honest "audit log"** — every assumption the recommendation rests on, and every place where the AI is genuinely guessing. This is **the AI annotating its own output's confidence**, which is the single best signal of whether an AI deliverable is trustworthy.
+
+> **Recommendation:** At minimum, read `01-decision-report.md` and `assumptions-and-uncertainties.md` cover to cover. The first shows you what "shipped quality" looks like; the second shows you how a careful AI run **labels its own uncertainty** — which is the litmus test for whether you can trust an AI output.
 
 ---
 
 ## Reflection: What Did We Learn?
 
-Quick recap of what you just pulled off:
+On the surface this lesson did one thing: ran `/course-advisor` and produced a course plan for a UPenn EE sophomore.
 
-- Cloned (or forked + cloned) the course repo so Claude Desktop has a real folder to work in
-- Started a fresh Code session end-to-end: **Local mode**, the right folder, the right **branch**, **worktree off**, default **Ask** accept edits, default **Sonnet** model
-- Used a **slash command** to fire a pre-built skill, with fuzzy matching to find it fast
-- Learned to read the **usage dashboard** in the lower-right — context window vs. plan usage, and what each meter actually means
+Under the hood, four bigger things happened:
 
-That covers roughly **80% of day-to-day Claude Code in Claude Desktop**. The remaining advanced bits (parallel sessions, worktree, routines, plan mode) you can pick up on demand by running `/learn-claude-code-in-claude-desktop` whenever you want a guided tour.
+- We saw what a skill that **packages domain expertise** actually looks like — not "one prompt," but a full **process with phases, frameworks, and structured deliverables**
+- We saw that **preparing inputs is its own job**. None of those four documents existed before the student (with AI's help) made them. **The quality of your inputs sets the ceiling for the quality of your output**
+- We watched the AI **refuse to give an answer right away** — it disambiguates first, reasons next, then ships structured outputs. That's the real cadence for serious information work
+- We saw the actual difference between Code tab and Chat tab: **it writes files on your disk**. The output is something you can forward, print, archive, or re-use — not a wall of text in a chat bubble
 
 ---
 
 ## Mentor's Note
 
-**Why this lesson matters:**
+**Why this lesson matters more than the first two:**
 
-Lesson 01 got Claude Desktop on your machine. Honestly though — Chat tab is fine, Projects is fine, but the thing that actually makes Claude Desktop a step up from the web version is **this Code tab**. It's the moment Claude stops being "a smart chatbot in my dock" and becomes "an assistant that can actually touch the files on my computer." That jump is bigger than it looks.
+Lessons 01 and 02 taught you **how to use the tool**. This lesson teaches you **how to do real work with the tool**. Those are very different skills, and the second one is worth ten times the first.
 
-Most people stall at Code tab not because it's hard, but because the **setup screen has eight knobs on it** the first time you see it: Local or Remote? Which branch? Worktree? Accept edits? Half of those sound like they require a CS degree. My whole agenda for this lesson is to settle that — show you what each knob does, tell you which default to keep, and get you to the point where you can spin up a session without thinking about any of it.
+99% of people use Claude like this: open the chat box → type a paragraph → read the reply → if it's not great, type another paragraph → eventually close the tab. That's not much different from Googling. Nothing wrong with it, but it's not unlocking anything special.
 
-**What I want you to take away:**
+What actually makes AI do work *for* you is the pattern this lesson showed:
 
-- **Code tab is not just for programmers.** It's for anyone who wants an AI that can touch a folder on their computer. Organizing a giant pile of PDFs? Maintaining a personal wiki? Batch-renaming a thousand photos from your last road trip? All Code tab territory. You don't need to write a single line of code.
-- **Slash commands are where the real productivity is.** Instead of typing the same 200-word prompt every week, write it down once as a skill in `.claude/skills/`, then fire it with a `/`. Use the ones other people wrote (like the one in this lesson). Eventually write your own.
-- **Learn to read the usage dashboard.** Glance at it a few times this week and you'll develop an instinct for "this task is a Haiku job, this one's a Sonnet job, and I should save Opus for the hard stuff." That intuition saves you from getting throttled at the worst possible moment.
-- **Always start in Ask accept-edits mode.** Auto-accept feels efficient until Claude rewrites a file you didn't want rewritten. Trust gets built over time, not handed over on day one.
+1. **Figure out which categories of information the decision actually needs**
+2. **Prepare that information in a form the AI can digest** (and yes, this step is itself an AI-assisted task)
+3. **Decide up front what shape you want the output in** — the more specific the better. Don't say "help me out." Say "I want a decision report, plus a filtered candidate list, plus an email draft."
+4. **Have the AI follow a framework you (or a real expert) thought through in advance** — instead of improvising
+
+Can you apply that four-step process to picking courses? Yes. To picking a grad program? Yes. To planning a job search? Yes. To researching a startup idea? Yes. **Any information-heavy decision works.** Course planning is just the example we picked because it's a great teaching case — high stakes, lots of moving parts, real-world.
+
+**Things I want you to walk away with:**
+
+- **AI is an amplifier for expertise, not a replacement.** `/course-advisor` is useful because someone (in this case, me) distilled real advising experience into a skill ahead of time. When you use someone else's skill, you're essentially borrowing their expertise — that's the actual value.
+- **Inputs > prompts.** Quit complaining about how generic Claude's answers are. Look at what you gave it first.
+- **The "disambiguation" phase is a gift.** The questions Claude asks you are usually questions you hadn't honestly asked yourself. Even if the final answer is meh, you'll come out of the conversation a lot clearer about your own situation.
+- **Structured output beats one long blob.** Asking for "five distinct documents" forces Claude to keep each dimension clean and gives you pieces you can re-use. Asking for "a summary" gives you one thing you'll skim once and forget.
+- **Skills are something you can write.** `/course-advisor` isn't an Anthropic built-in — it's something we wrote. Once you see how it's structured, you can turn **your own expertise** into a skill and let other people use it. That's what knowledge productization actually looks like in the AI era.
 
 **Next steps:**
 
-After you finish all the exercises, run `/learn-claude-code-in-claude-desktop` and **actually dig into at least 3-4 of the topics on its checklist** — not all of them, but enough that you've tried each thing it talks about with your own hands at least once. Drag a file in. Flip Plan mode on. Watch a diff. Reading about a tool and using a tool are not the same.
+When you finish this lesson, take an information project from your own life — picking a grad program, mapping out internships, planning a job-search push, scoping a research project, scoping a side business — and run it through the **same four steps** you saw today. You can use `/course-advisor` as a template, or just open a fresh Claude Code session and walk through it manually. **Don't skip any of the four steps.**
 
-Lesson 03 will cover **Routines / scheduled tasks** — getting Claude to run on a timer, like a coding-aware cron job. Before you get there, get the basics in this lesson locked in.
+Here's the line I want you to remember: **chatting with Claude all day won't make you better than anyone else. The people who actually know how to put it to work on real information tasks are the real "AI natives" of this era.**
 
 ---
 
 ## Quick Reference
 
-**Repo:**
-
-```
-https://github.com/MacHu-GWU/learn_claude_desktop_basic-project
-```
-
 **Branch for this lesson:**
 
 ```
-02-Use-Claude-Code-In-Claude-Desktop
+03-Plan-Your-Semester-With-Claude-Code
 ```
 
-**Slash command this lesson uses:**
+**Slash command:**
 
 ```
-/learn-claude-code-in-claude-desktop
+/course-advisor
 ```
 
-**Recommended defaults for a new session:**
+**Recommended session config:**
 
 - Mode: **Local**
-- Branch: the lesson's branch
-- Worktree: **off**
+- Branch: `03-Plan-Your-Semester-With-Claude-Code`
 - Accept edits: **Ask** (default)
-- Model: **Sonnet** (Medium)
+- Model: **Opus** with extended thinking (heavy reasoning task). Sonnet also works to save quota
+- Worktree: off
 
-**Where the usage dashboard lives:**
+**The four input categories (transferable to any info task):**
 
-- The **small circular dial** in the lower-right of the input box, next to the model name. Click it to expand the Context window + Plan usage panel.
+- Profile (who you are)
+- Requirements (the rules)
+- Completed / Done (where you've gotten)
+- Pool / Options (what you could do next)
 
-**Key files / directories:**
+**The four-step methodology (the actual point of this lesson):**
 
-- `.claude/skills/learn-claude-code-in-claude-desktop/SKILL.md` — the skill that powers this lesson
-- `.claude/skills/learn-claude-code-in-claude-desktop/reference/` — the three official docs the skill loads
+1. Define your information
+2. Prepare your information
+3. Specify your output
+4. Decision logic
+
+**Case-study input documents:**
+
+- [examples/.../01-John-Doe-UPenn-EE-Professional-Development-Plan.md](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/01-John-Doe-UPenn-EE-Professional-Development-Plan.md)
+- [examples/.../02-Degree-Concentrations.md](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/02-Degree-Concentrations.md)
+- [examples/.../03-Penn-Engineering-Freshman-Year-Completed-Courses.md](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/03-Penn-Engineering-Freshman-Year-Completed-Courses.md)
+- [examples/.../04-Course-Catalog-Electrical-Engineering-BSE.md](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/04-Course-Catalog-Electrical-Engineering-BSE.md)
+
+**Case-study output (recommended reading):**
+
+- [examples/.../output/](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/output/)

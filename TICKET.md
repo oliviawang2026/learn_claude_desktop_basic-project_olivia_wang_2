@@ -1,48 +1,45 @@
-# Use Claude Code in Claude Desktop
+# Plan Your Semester With Claude Code
 
 ## Objective
 
-Use this repo as your practice project. Clone it to your local machine, open it in Claude Desktop's **Code** tab as a Local session, and use the `/learn-claude-code-in-claude-desktop` slash command to launch the interactive tour. By the end you'll know how to configure every option on the session bar, how to fire a slash command, and how to read the usage dashboard in the lower-right.
+Use Claude Code to do a real piece of information work: plan next semester's courses for an anonymized UPenn Electrical Engineering sophomore. The point isn't the course list — it's learning the four-step methodology for using AI to handle messy, multi-input decisions: define information, prepare information, specify output, and follow a decision framework. You'll run the `/course-advisor` skill end to end against four pre-built input documents and read the six structured output documents the skill produces.
 
-Read the tutorial: [Tutorial](https://github.com/easyscale-academy/learn_claude_desktop_basic-project/tree/02-Use-Claude-Code-In-Claude-Desktop/)
+Read the tutorial: [Tutorial](https://github.com/easyscale-academy/learn_claude_desktop_basic-project/tree/03-Plan-Your-Semester-With-Claude-Code/)
 
 ## Actionable Items
 
-1. Clone this repo to your computer — preferably fork it first to your own GitHub, then clone your fork. Pick a path you'll remember.
-2. Open Claude Desktop and click the **Code** tab at the top. Then click **+ New session** in the left sidebar.
-3. In the folder picker, click **Select folder...** and choose your local clone of `learn_claude_desktop_basic-project`.
-4. Configure the session bar in this exact order: set mode to **Local**, confirm the folder is correct, switch the branch to **`02-Use-Claude-Code-In-Claude-Desktop`**, leave **worktree OFF**, keep **Accept edits** on **Ask** (the default), and confirm the model selector reads **Sonnet** (Medium is fine).
-5. Click into the input box and type `/learn-claude-code` (intentionally partial). Use the command palette to select `learn-claude-code-in-claude-desktop`, then hit Tab to auto-complete and press Enter.
-6. Confirm Claude loads three reference docs (`Read 3 files`) and outputs a multi-stage learning checklist. Pick a starting point — sequential or jump — and have a real conversation with it for at least 3-4 topics.
-7. Click the small circular dial in the lower-right (next to the model name) to open the **usage dashboard**. Identify each meter: Context window, 5-hour limit, Weekly · all models, and any model-specific meters.
-8. Take a screenshot showing Claude's reply with the learning checklist AND the expanded usage dashboard visible.
+1. Open Claude Desktop, fire up a Code session against this repo on the `03-Plan-Your-Semester-With-Claude-Code` branch. Use **Local mode**, default **Ask** accept edits, worktree off. Pick **Opus with extended thinking** if you can; Sonnet works in a pinch.
+2. Read [.claude/skills/course-advisor/SKILL.md](.claude/skills/course-advisor) and at minimum skim its description so you understand what the skill does *before* you fire it. Especially note its **four input buckets**: Profile, Degree Requirements, Completed Courses, Course Pool.
+3. Open each of the four input documents and read them — at minimum the [Profile](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/01-John-Doe-UPenn-EE-Professional-Development-Plan.md), and skim the other three. You need to understand *what good inputs look like* before you trust the output.
+4. In the session input box, type `/course-advisor` and hit Enter. Read the entire kickoff message Claude returns — don't skip it.
+5. Reply with the four document paths in the format the skill expects (one line per input bucket). Hand it Profile, Degree Requirements, Completed Courses, and Course Pool — all four.
+6. Work through the **disambiguation phase** honestly. Answer Claude's clarifying questions in your own words. Don't rubber-stamp anything.
+7. Once Claude shifts into autopilot, let it run the full analysis framework. Wait for it to finish writing all output files to disk.
+8. Read at least [`01-decision-report.md`](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/output-cn/01-decision-report.md) and [`assumptions-and-uncertainties.md`](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/output-cn/assumptions-and-uncertainties.md) from the reference output bundle, and skim the other four files.
+9. Translate the four-step methodology to a project of your own. Pick something real from your life (grad school applications, job search, a research project, etc.) and write down — even just in a notes file — what would go into each of the four steps for *that* project. You don't have to run a full session for it yet; the goal is to prove you can transfer the pattern.
 
-**Estimated time:** 30-45 minutes
+**Estimated time:** 60-90 minutes
 
 ## Checklist
 
-- [ ] **Repo cloned locally** - You have `learn_claude_desktop_basic-project` on your computer at a path you can navigate to in Finder/Explorer.
-- [ ] **Code tab opened** - You're on the Code tab (not Chat or Cowork) inside Claude Desktop.
-- [ ] **Session points at the right folder** - The folder button in the session bar shows `learn_claude_desktop_...`.
-- [ ] **Branch is `02-Use-Claude-Code-In-Claude-Desktop`** - The branch button in the session bar shows this exact branch name, not `main` or anything else.
-- [ ] **Mode is Local** - The `Local` button (not `Remote`) is selected in the lower-left of the session bar.
-- [ ] **Worktree is OFF** - The worktree toggle next to the branch button is not enabled.
-- [ ] **Accept edits is Ask** - The `Accept edits` mode (lower-left) is set to the default `Ask`, not Auto-accept and not Plan.
-- [ ] **Model is Sonnet** - The model selector in the lower-right reads Sonnet (any version).
-- [ ] **Slash command fired successfully** - You typed `/learn-claude-code` (partial), selected `learn-claude-code-in-claude-desktop` from the command palette, and sent it.
-- [ ] **Three docs loaded** - Claude's reply shows `Read 3 files` and outlines a learning checklist organized into stages.
-- [ ] **At least 3-4 topics explored** - You actually had follow-up conversation with the skill covering several items in its checklist (not just sent the command and stopped).
-- [ ] **Usage dashboard opened and understood** - You clicked the dial in the lower-right, can name each meter (Context window, 5-hour, Weekly), and know which one signals "you're about to be throttled".
-- [ ] **Screenshot captured** - You have a screenshot showing both the learning checklist reply AND the expanded usage dashboard.
+- [ ] **Correct branch and session config** - Session is on the `03-Plan-Your-Semester-With-Claude-Code` branch, in Local mode, worktree off, Accept edits on Ask, Opus (or Sonnet) selected.
+- [ ] **Skill file inspected** - You actually opened `.claude/skills/course-advisor/SKILL.md` and can summarize, in one sentence, what the skill does and why it's structured into phases.
+- [ ] **Four-bucket pattern understood** - You can name all four input buckets (Profile, Degree Requirements, Completed Courses, Course Pool) from memory.
+- [ ] **Input documents read** - You read at least the Profile in full and skimmed the other three. You understand that each was AI-assisted to produce, not pre-existing.
+- [ ] **`/course-advisor` fired and kickoff read** - You sent the command, received the kickoff message, and read it before replying.
+- [ ] **Four inputs handed over by path** - Your reply contained all four document paths, one per bucket, in a format the skill could parse.
+- [ ] **Disambiguation engaged honestly** - You answered Claude's clarifying questions thoughtfully (not "whatever you think"). At least one of your answers added new information beyond what was in the input documents.
+- [ ] **Skill ran to completion** - Claude executed the full multi-stage framework and wrote a set of output files to disk. You can name where on disk those files live.
+- [ ] **Reference output read** - You read `01-decision-report.md` and `assumptions-and-uncertainties.md` from the reference output bundle in full, and skimmed the other four files.
+- [ ] **Four-step methodology transferred** - You produced a short notes file (anywhere — `tmp/`, a personal repo, whatever) that lists, for an information project of your own, what would go into each of the four steps: define, prepare, specify output, decision logic.
 
 ## Grading Rubric
 
 > **For instructors and reviewers** — Students may skip this section.
 
-- **Right branch:** The screenshot must show the session bar with the branch reading `02-Use-Claude-Code-In-Claude-Desktop`. Wrong branch is an automatic redo — the skill they're learning only exists there.
-- **Local, not Remote:** The session bar must show `Local`. A Remote session can't load skills from the local `.claude/` folder, so a Remote setup is a misconfiguration even if it appears to "work."
-- **Worktree off:** Confirm the worktree toggle is disabled. A worktree-on submission isn't wrong per se, but it suggests the student didn't read the rationale — flag for a follow-up question.
-- **Slash command fully fired, not just typed:** The screenshot must show Claude's *reply* (not just the command sitting in the input box). The reply should include a `Read 3 files` indicator and a multi-stage learning checklist (Stage 1 / Stage 2 / Stage 3 or equivalent).
-- **Real conversation occurred:** The student should be able to summarize, in their own words, at least 2 distinct topics they discussed with the skill (e.g., "we talked about Plan mode and parallel sessions"). If they only ran the command and stopped, that's incomplete.
-- **Usage dashboard expanded:** The screenshot should clearly show the expanded usage panel — Context window value and at least one Plan usage row (5-hour, Weekly, or model-specific). Just showing the collapsed dial doesn't count.
-- **Understanding check (verbal):** Ask the student: "If your Weekly · all models meter hits 90%, what does that mean for the next hour, and what would you do?" A correct answer mentions impending rate-limiting and offers a sensible response — switch to Haiku for cheap tasks, batch big tasks until reset, or simply stop. This confirms they grokked the dashboard, not just clicked it.
+- **Right branch and skill loaded:** Confirm the session was on `03-Plan-Your-Semester-With-Claude-Code` and that the `/course-advisor` skill actually surfaced in the slash menu. Wrong branch is an automatic redo.
+- **Inputs handed over correctly:** The student's first substantive message to the skill should reference all four input buckets by path. If they pasted full document contents into chat or only handed over a subset, the workflow degrades — flag it.
+- **Disambiguation phase shows real engagement:** Look at the chat transcript. Claude asks clarifying questions, and the student's answers should show actual thinking (paraphrasing, adding information, pushing back on assumptions). One-word answers across the board mean they treated the skill like a search engine; that defeats the lesson.
+- **Output files were generated and read:** Either the student ran the skill far enough to produce the structured output files themselves, or they read the reference bundle thoroughly. Verify by asking them to name two specific recommendations from `01-decision-report.md` and one item from `assumptions-and-uncertainties.md`.
+- **Transfer artifact exists:** The student should produce a short notes file applying the four-step methodology to an information project of their own. This is the actual learning outcome of the lesson. Without it, the student technically ran the skill but missed the point.
+- **Understanding check (verbal):** Ask: "Why does the skill ask for those four specific input buckets, and could you make the same skill work for picking a grad program?" A correct answer maps the four buckets to the general "Profile / Rules / Completed / Pool" pattern and confirms it generalizes. A confused or hyper-specific answer ("because that's just what colleges need") means they missed the methodology layer.
