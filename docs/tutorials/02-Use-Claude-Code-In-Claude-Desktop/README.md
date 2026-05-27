@@ -187,6 +187,20 @@ When you type `/` in the input box, a **command palette** appears listing every 
 
 Our repo defines one: `learn-claude-code-in-claude-desktop`. When you fire it, Claude automatically loads the playbook we wrote and becomes your personal tutor — you don't have to type out a giant "please act like a teacher and walk me through Claude Code" prompt every time.
 
+> **⚠️ First-message gotcha — read this BEFORE you hit Enter!**
+>
+> 🐣 When you spin up a brand-new Code session, Claude Desktop has to **scan the folder** before it knows about the repo's custom skills (everything under `.claude/skills/`). That scan kicks off **when you send your first message** — not when you open the session.
+>
+> 🥚 Chicken-and-egg problem: if your *very first* message is a slash command, the command palette may not list our `/learn-claude-code-in-claude-desktop` yet, because the folder hasn't been read in. You type `/` and... it's not there. Many students hit this on day one and assume the skill is broken. It isn't — the session just hasn't done its initial read yet.
+>
+> 🪄 **The workaround:** make your first message a tiny warm-up so Claude does the folder-read pass first. Just send:
+>
+> ```
+> who are you? answer me in one sentence.
+> ```
+>
+> It's a one-line reply, costs almost nothing, but it forces the load. From your **second** message onwards, every skill in `.claude/skills/` shows up in the `/` palette — including the one we're about to fire. ✅
+
 **What to do:**
 
 1. Click into the input box (`Describe a task or ask a question`).
