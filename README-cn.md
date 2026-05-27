@@ -188,6 +188,20 @@ Claude Desktop 会自动识别你选的文件夹是个 git 仓库, 在这里让�
 
 我们这个仓库就预定义了一个: `learn-claude-code-in-claude-desktop`. 你只要在 session 里打这个命令, Claude 就会**自动**加载我们写好的指导脚本, 当你的私人教练 — 你不用每次都打一大段 "请你扮演一个老师带我学 xxx" 的 prompt.
 
+> **⚠️ 第一条消息的小坑 — 按回车前一定要看!**
+>
+> 🐣 每开一个**全新**的 Code session, Claude Desktop 需要先**扫描你的文件夹**, 才能识别出仓库里自定义的 skill (也就是 `.claude/skills/` 目录下的那些东西). 这个扫描发生在**你发出第一条消息的那一刻**, 不是你点开 session 的那一刻.
+>
+> 🥚 于是就出现了一个鸡生蛋蛋生鸡的问题: 如果你的**第一条**消息就是斜杠命令, 那命令面板里可能根本不会显示我们的 `/learn-claude-code-in-claude-desktop` — 因为文件夹还没被读进来, Claude 也就还没看到 `.claude/skills/` 里写了什么. 很多学生第一次用都卡在这里, 以为是 skill 坏了, 其实只是 session 还没"开机"完毕.
+>
+> 🪄 **解决办法:** 把第一条消息换成一句"热身话", 让 Claude 先把文件夹扫一遍. 直接发这一句就行:
+>
+> ```
+> who are you? answer me in one sentence.
+> ```
+>
+> 它就一句话回复你, 几乎不费 token, 但能强制触发那次"读取". 从**第二条**消息开始, `.claude/skills/` 下所有 skill 都会老老实实出现在 `/` 命令面板里, 包括我们一会儿要用的那个. ✅
+
 **步骤:**
 
 1. 把光标放进输入框 (`Describe a task or ask a question`).
