@@ -143,12 +143,7 @@ Write it to `05-advisor-message-draft.md`.
 
 ## Output workspace
 
-At the start of Phase 2 (once intake is complete enough to start analysis), create the output directory:
-
-```!
-mkdir -p tmp/course-advisor-inputs
-mkdir -p "tmp/course-advisor-output-$(date +%Y-%m-%d-%H%M)"
-```
+At the start of Phase 2 (once intake is complete enough to start analysis), create `tmp/course-advisor-inputs/` and `tmp/course-advisor-output-YYYY-MM-DD-HHmm/` (substituting the current date and time).
 
 Then write all reports into that timestamped directory. The full output set:
 
