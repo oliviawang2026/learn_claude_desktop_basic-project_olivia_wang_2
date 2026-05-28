@@ -1,277 +1,154 @@
-# Lesson 03 - Plan Your Semester With Claude Code
+# Lesson 04 - Desktop App or CLI?
 
-> In Lesson 01 you installed Claude Desktop. In Lesson 02 you learned how to open a Code session and fire a slash command. This lesson is where we finally put Claude Code to work on something that's **actually hard** — planning a real college student's course load for next semester — while sneaking in the bigger lesson: **how to do information work with AI in general.**
+> By now you can actually get real work done in Claude Desktop. But Claude Code has another life — a **command-line version (CLI)** that runs in your terminal. This lesson is **no-hands** — half an hour of reading to walk away with a clear mental map of when to use which.
 
 ---
 
 ## Overview
 
-The first two lessons were mostly about pointing at buttons and getting comfortable with the interface. That's useful, but it doesn't make you good at this. The real point of Claude Desktop isn't "chatting with an AI in a slightly fancier window" — it's the Code tab, where Claude actually **reads files on your machine and writes new ones back**. That's the part we're going to exercise today.
+For the last three lessons we've lived inside **Claude Desktop, the GUI app**. But here's the thing — Claude Code is **fundamentally a command-line tool**, and Desktop is just the pretty graphical wrapper around it. There's a whole other way to use it: straight in your terminal.
 
-So what do we have it do? We picked something that should hit close to home for anybody who's been to college: **picking your courses for next semester.**
+This lesson is **completely no-hands**. Just read it through. The goal is to build one mental model: *when do I reach for Desktop, when do I reach for the CLI*. Once we get to the CLI lessons later, you'll know exactly why we're switching gears.
 
-Why this? Because it's nothing like "open the catalog and check a few boxes." Real course selection has to balance **the school's official requirements, your major's track, the classes you've already taken, your career goals, and the actual course pool open to you next term** — all at once. And to make it worse, **your own goals are usually fuzzier than you think**, **course titles routinely mislead you about what's actually taught**, and you're constantly making trade-offs between hard graduation requirements, your GPA, and what you actually want to learn. It's exactly the kind of problem — many inputs, many constraints, many decision points, and a strong risk of fooling yourself — that AI can actually help with, and where Claude Code's edge over the chat box really shows.
-
-But here's the meta-point: **this lesson is titled "plan your semester," but what it's really teaching is a methodology for using AI to do information work.** Course planning is just the vehicle. The same four moves you'll see today work for picking a grad program, mapping out a job-search campaign, organizing research for a thesis, scoping a product launch — anything that looks like "messy inputs → reasoned decision → structured deliverables."
+This lesson is also a turning point — **once you've finished the Claude Code CLI lessons later in the course, our default environment shifts from Desktop to CLI**. Desktop will still show up, but it won't be the main stage anymore.
 
 ## Learning Objectives
 
-No matter what information task you're doing, the real method boils down to **four steps**. We're going to walk through all four using course planning as the example:
+By the end of this lesson, you just need to:
 
-1. **Define your information** — what *categories* of information does this decision actually need? Which ones are not optional?
-2. **Prepare your information** — in **what form and what quality** should that information get to the AI? One sentence in chat vs. a tidy document is the difference between garbage and gold coming back.
-3. **Specify your output** — what should the AI **produce**? A one-paragraph answer? A decision report? A whole set of structured documents you can hand off?
-4. **Decision logic** — how does the AI reason from input to output? **What's the framework?** Did the AI make it up on the fly, or did you (or an actual domain expert) think it through ahead of time?
-
-By the end of this lesson you'll:
-
-1. Understand why **prepared inputs matter more than the prompt itself**
-2. Know how to use a **pre-defined skill** (`/course-advisor`) to run a complex, multi-step analysis end to end
-3. Have seen what a **professional, structured, advisor-worthy course plan** actually looks like when it comes out of a real run
-4. Be able to **transfer the four-step method** to your own next information project
+1. **Know** what major AI coding agents exist out there today, and where Claude Desktop sits on that map
+2. **Understand** the trade-offs between Desktop and CLI — not "which one is better," but "which one fits which job"
+3. **Recognize** what a terminal actually looks like, so the upcoming CLI lessons don't blindside you
+4. **Get** why we'll lean on the CLI going forward, but why Desktop still earns a spot in your toolbox
 
 ## Prerequisites
 
-- You finished **Lesson 01 and Lesson 02** and are comfortable opening a Local Code session in Claude Desktop
-- You've cloned this repo and switched to the `03-Plan-Your-Semester-With-Claude-Code` branch (the skill we use today only exists on this branch)
-- Recommended: **Claude Opus** with extended thinking, since this is a heavy multi-step reasoning task. Sonnet works too if your quota is tight
+- You finished Lessons 01-03 and have a feel for the basics of Claude Desktop
+- You do **not** need any CLI or terminal background — this lesson gives you a quick taste
 
 ## What You'll Build
 
-A complete run of the `/course-advisor` skill against a real anonymized UPenn EE sophomore case study — and a full set of **structured planning documents** as the output: a decision report, a student profile, a candidate course pool, an AI-era course reference analysis, and a draft email to the academic advisor. By the time you finish, you'll know what "AI can actually do this for me" looks like in practice — not in a demo video.
+You'll finish reading this page. **No exercises, no commands to run, no deliverables.** What you walk away with is a **mental yardstick** — when a new task lands on your plate, you'll know whether to reach for Desktop or the CLI.
 
 ---
 
-## Exercises
+## Reading
 
-### Exercise 1: Meet the `/course-advisor` skill
+### 1. The Big Picture: Claude Desktop Isn't the Only Game in Town
 
-**Goal:** Before you run anything, understand that the skill you're about to fire **is not just a prompt**. It's a **domain expert packaged as an AI agent.**
+The AI coding agent space right now roughly looks like this:
 
-**What this skill is:**
+- **Anthropic** — Claude Desktop (what we've been using) + Claude Code (CLI)
+- **OpenAI** — ChatGPT Codex (the app form is the closest cousin to Claude Desktop)
+- **Google** — Antigravity
+- **Cursor** — an IDE-shaped AI coding environment
 
-Sitting in [.claude/skills/course-advisor/SKILL.md](.claude/skills/course-advisor) is a skill called `course-advisor`. Its single job: **help a student make a course-selection decision.**
+Every company picks its own trade-offs, but there's a clear pattern: **the same company usually ships both an "app form" and a "CLI / IDE form."**
 
-But it doesn't *just* "have the AI take a guess at what looks good." It's an **academic advisor's years of experience** — which inputs absolutely must be nailed down first, when to push the student to email their actual advisor, how to judge whether a course is still worth your time in the AI era, how to coax goals out of a student who hasn't quite figured out their own — all **distilled and bottled** into an AI agent. You fire `/course-advisor`, and that experience takes the wheel for the rest of the conversation, running a strict process from beginning to end.
+The **app forms** (Claude Desktop, ChatGPT Codex) share a vibe: polished UI, clean chat-style interface, the user just **describes what they want** — no developer tooling required. Great for newcomers.
 
-**Its core idea: split the input into four buckets**
-
-This is the skeleton the whole skill hangs on. It asks the student to provide (or pulls out of the conversation) these four categories of information:
-
-1. **Profile** — school, major, enrollment and expected graduation dates, current standing, career goals, secondary goals (chasing GPA? chasing real skills?), location
-2. **Degree Requirements** — the school's official major-specific course guide and hard requirements
-3. **Completed Courses** — every course the student has taken so far
-4. **Course Pool** — every course they could plausibly take next term (or in the near future), with descriptions
-
-> **Key insight:** This four-way split isn't specific to course planning. It's the **general shape of any "make a plan based on where you are" decision**: who you are + what the rules are + how far you've gotten + what your next moves could be. Picking courses is just one concrete instance of that pattern.
-
-**What the skill does with all that:**
-
-Once it has the four buckets, the AI:
-
-- Runs the advisor's **analysis and decision framework**, working backward from the student's **career goal** to figure out what each candidate course is actually worth
-- Applies an AI-era judgment criterion most human advisors miss — **can this course be self-taught with AI** (no expensive lab gear required)? If yes, its "must take it in a classroom" weight drops
-- Optimizes under real constraints (prereqs, scheduling, units, balance)
-- **Flags what it's uncertain about** and even drafts an email to the academic advisor to confirm those points
-- Calls out where the student might be **misreading** something — like a course whose name sounds nothing like what's actually taught in it
-- Finally produces a **full bundle of structured deliverables** — a decision report plus several supporting documents
-
-> **Key insight:** This is why "course planning is just the vehicle." The pattern — *package a domain expert → run a process → output structured deliverables* — works for any complex personal decision. Picking grad programs, scoping a job search, planning a research project — same pattern, different skill.
+But a polished app is still an app. The moment your task gets non-trivial, the walls start showing. That's what the next sections are about.
 
 ---
 
-### Exercise 2: Read the real case study's inputs (four documents)
+### 2. What Desktop is Good At (and Where It Hits a Ceiling)
 
-**Goal:** Before you run anything, see what a **decent input package looks like.** This is the part most people skip, and it's why most AI sessions return mush.
+**Where it shines:**
 
-**About the case (anonymized):**
+- **Zero barrier to entry** — no terminal, no git, no developer chops required. You open the app, click a few buttons, you're in.
+- **Friendly UI** — chat, file browser, usage dashboard, all in one window. Visually clean.
+- **Mobile works too** — this is Desktop's secret weapon, and we'll come back to it.
 
-We've put together a real student case with the name and identifying details scrubbed. The short version: he's a **University of Pennsylvania (UPenn) Engineering, Electrical Engineering (EE) major, freshman heading into sophomore year**. Pure EE career paths are narrow (mostly semiconductor / hardware), and he wants to position himself at the EE + software + AI/ML intersection. He also has a real cleanup problem — freshman year he leaned into Mechanical Engineering coursework based on his initial interests, and now needs to course-correct back to the EE main track.
+**Where it hits a ceiling:**
 
-The four documents below are exactly the "four buckets" filled in:
+- **You can't see the whole picture** — sure, Desktop lets you browse files and view diffs, but at heart **it's still a chat app**, not a real dev environment. You can't keep five or six files open side-by-side watching Claude work, and you can't bounce over to another folder to verify something the second Claude finishes.
+- **Flexibility is capped by the app's framing** — the app is what the app is. Running three or four sessions in parallel? Doable, but you're working against the app's design, not with it. A terminal gives you way more headroom here.
+- **The chat looks great but doesn't keep well** — important enough to get its own section below.
 
-#### Input 1: Profile
-
-[examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/01-John-Doe-UPenn-EE-Professional-Development-Plan.md](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/01-John-Doe-UPenn-EE-Professional-Development-Plan.md)
-
-In a nutshell (but go read it yourself): student basics + a polished "professional development plan" framing his career goal as a three-layer structure (EE foundation + software + AI/ML), with target companies, target role types, what he's *not* interested in, and a frank self-assessment of his freshman-year miss-step.
-
-> **Key insight:** This document **didn't exist when he started.** He had a few long conversations with an AI about his situation, and then asked the AI to **turn those conversations into a real document**. In other words, **writing a good Profile is itself an AI-assisted task** — not something you sit down and type cold.
-
-#### Input 2: Degree Requirements
-
-[examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/02-Degree-Concentrations.md](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/02-Degree-Concentrations.md)
-
-In a nutshell: the official UPenn EE Degree Concentrations document — the available tracks (nanodevices, power & energy, signal processing, etc.) and what core + elective combinations each one requires.
-
-> **Key insight:** This was **pulled off the school's website**, then handed to an AI to clean up into a structured markdown file. The original URL is in there for traceability, but **URLs go stale all the time** — the real win is that the information itself is now safely **landed locally** and the AI doesn't have to refetch it later.
-
-#### Input 3: Completed Courses
-
-[examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/03-Penn-Engineering-Freshman-Year-Completed-Courses.md](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/03-Penn-Engineering-Freshman-Year-Completed-Courses.md)
-
-In a nutshell: every class the student finished in his freshman fall and spring — course number, title, category, and credit hours.
-
-> **Key insight:** Same drill — pulled from Path@Penn / transcript screenshots and tidied up. The reason it's **clean and uniform** is so the AI can match it accurately against prereq chains and tell which tracks the student has already drifted toward.
-
-#### Input 4: Course Pool
-
-[examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/04-Course-Catalog-Electrical-Engineering-BSE.md](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/04-Course-Catalog-Electrical-Engineering-BSE.md)
-
-In a nutshell: the complete UPenn EE BSE course catalog — every available course with number, title, units, and a short description. A hundred-plus entries, long.
-
-> **Key insight:** This kind of **big list** is where AI actually shines at filtering for you. **Don't make Claude scrape it live** — it'll burn through tokens and it's unreliable. Land it locally first, in one tidy file, and Claude can think about all of it at once with a clear head.
-
-**The one sentence to take away from this exercise:**
-
-None of those four documents fell from the sky. The student (with AI's help) prepared each one before running anything. **Preparing the input is half the job.** If you skip it and just open a chat and say "help me pick my classes for next term," you're going to get an answer that sounds smart and is actually useless.
+> **Key insight:** Desktop isn't the "lite version." It's purpose-built for *lightweight, conversational, zero-friction* work, and it nails that. What it's **not** built for: complex, parallel, deliverable-heavy work.
 
 ---
 
-### Exercise 3: Run `/course-advisor` end to end
+### 3. What Does a Terminal Even Look Like? Here's a Picture.
 
-**Goal:** Take those four inputs and actually run the skill. Watch how the AI ping-pongs with you through the full process.
+![A terminal embedded inside PyCharm](./img/04-Choose-Desktop-Or-CLI/04-Choose-Desktop-Or-CLI-01.png)
 
-**What to do:**
+That **black window that looks like an old-school command prompt** — that's a **terminal**. The full screenshot is **PyCharm** (a Python IDE), but **don't get hung up on PyCharm itself** — focus on that black panel in the middle.
 
-#### 3.1 Open the session
+Why am I showing you this? Because you haven't touched a CLI yet, and you don't have a mental image to attach the word "terminal" to. Here's the gist:
 
-Same drill as Lesson 02: Code tab → New session → point at this repo → branch is `03-Plan-Your-Semester-With-Claude-Code` → Local mode → worktree off → Accept edits on the default `Ask` → model is **Opus** (this is a heavy task).
+- VS Code, PyCharm, the whole JetBrains family — **basically every IDE ships with a built-in terminal**.
+- It's not a separate app, it's a **command-line interface** — you type, it runs, it types back.
+- Totally different paradigm from Desktop's "pretty UI + chat bubbles."
 
-#### 3.2 Fire the command
-
-In the input box, type:
-
-```
-/course-advisor
-```
-
-Hit Enter. No arguments needed.
-
-#### 3.3 Read the kickoff message
-
-Claude's first reply will lay out: what the skill does, the recommendation to run on Opus with extended thinking, how to hand information over (drop files in a folder and give the path is the cleanest way), a 7-slot intake checklist, and a "tell me when you're ready" prompt.
-
-**Don't rush to reply yet.** Read it once. The skill is doing alignment — telling you exactly what it's about to ask for so you have a chance to get your head around it before answering.
-
-#### 3.4 Hand over the inputs
-
-Now hand over the four documents by **path**. Reply with something like:
-
-```
-Here's my information — please read these:
-
-- Profile: examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/01-John-Doe-UPenn-EE-Professional-Development-Plan.md
-- Degree Requirements: examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/02-Degree-Concentrations.md
-- Completed Courses: examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/03-Penn-Engineering-Freshman-Year-Completed-Courses.md
-- Course Pool: examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/04-Course-Catalog-Electrical-Engineering-BSE.md
-
-Go ahead.
-```
-
-#### 3.5 The "disambiguation" phase
-
-Now Claude is **not** going to jump straight to recommendations. It will:
-
-- Read all four documents (you'll see `Read` tool calls fly by)
-- Surface, in **one consolidated message**, everything it's unclear about — for example, "the student says EE + software + AI, but how much long-term interest does he actually have in hardware?" or "is course XYZ being offered next term according to Path@Penn?"
-- Possibly come back with one more round of follow-ups once you answer
-
-**This is the most important part of this lesson to actually observe.** Watch how the AI **deliberately drives uncertainty out of the picture** before committing — instead of guessing and hoping.
-
-#### 3.6 The AI runs the framework
-
-Once the gaps are closed, Claude shifts into "autopilot" — running its multi-stage analysis: pulling hard requirements, cross-referencing completed coursework, scoring the course pool against the career goal, optimizing under constraints, flagging uncertainty, drafting the advisor email.
-
-You don't need to babysit this part. Let it cook.
-
-#### 3.7 Receive the structured output
-
-When it's done, Claude will **write a set of files to disk** and then summarize what's where. You'll see a stream of `Write` tool calls. This is the moment where Claude Code earns its keep over the Chat tab: **the deliverables are actual files on your hard drive**, not just text scrolling by.
+> **Key insight:** Claude Desktop actually has its own terminal-like surface too, but **running Claude Code in a real terminal inside an IDE** is a different experience entirely. You'll see for yourself in the CLI lessons. For now, just clock the visual — "okay, *that* is what people mean by terminal" — and don't get sucked into PyCharm itself.
 
 ---
 
-### Exercise 4: Read the case-study output and learn "what good looks like"
+### 4. What's Actually Great About the CLI?
 
-**Goal:** Walk through the already-generated output bundle. Pay attention to the **structure, density, and trade-offs** — not just the course list.
+The CLI is not some "old-school relic." On the **productivity** axis, it's a tier above Desktop:
 
-A full run produces **six structured documents**. We've already shipped a reference run in the repo so you can read it cold:
+- **You can spin up multiple terminals at once** — each one running its own Claude Code session, no stepping on each other. Three or four tasks pushing forward in parallel without breaking a sweat.
+- **It lives inside your normal dev environment** — your IDE shows you the file tree, the exact diffs Claude made, build output, and the chat log all at the same time. No bouncing between windows.
+- **Plays nice with git and the file system** — the terminal is also where you run `git`, so the second Claude finishes, you `git diff` to inspect everything. Don't like it? Roll it back on the spot.
 
-[examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/output/](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/output/)
+But there's a cost: **you need at least a little familiarity with terminals and git.** For a lot of people, that black box is genuinely intimidating. No shame in that — that's exactly why this course starts with **Desktop first**.
 
-Each document plays a different role. Quick tour:
+---
 
-#### [01-decision-report.md](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/output/01-decision-report.md) — Decision Report (the main course)
+### 5. The Underrated Comparison: Chat Log vs. File
 
-In a nutshell: the **headline deliverable** for the student — recommended schedule for next term (primary plan + backup), reasoning for each course, risk callouts, and how each course maps to the career goal. **This is the one you absolutely have to read.**
+Burn this one into your brain regardless of which tool you end up using:
 
-#### [02-student-profile.md](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/output/02-student-profile.md) — Student Profile
+**A chat log disappears when you close the window. A file on disk sticks around.**
 
-In a nutshell: after reading the inputs, the AI **restates its understanding of the student** in structured form. The point is to let the student verify "is this actually a faithful picture of me?" If the profile is off, every downstream decision is suspect.
+Desktop's chat UI is gorgeous — Markdown, syntax highlighting, fold/unfold, the works. But the truth is: **chat logs are fragile by nature.** Close the session, sure you can scroll back, but searching, quoting, building on top of it later — all clunky. Delete a session by accident and there's nothing to recover.
 
-#### [03-course-pool.md](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/output/03-course-pool.md) — Candidate Course Pool
+**Files, on the other hand, are durable.** When Claude writes its analysis straight into a `.md` on your disk, that content is *yours* — you can edit it, commit it to git, send it to a coworker, come back to it three months later and still find it. That's exactly why in Lesson 03, `/course-advisor` finishes by **writing a whole set of structured documents to disk** instead of just typing them into chat.
 
-In a nutshell: takes the hundred-plus catalog and **filters and categorizes it down** to a few dozen candidates, each tagged with a one-line reason for making the cut. Lets you inspect the AI's "long list," not just its "final picks."
+> **Key insight:** When productivity matters, push the AI to **talk less, write more files.** The more you work with the CLI, the more you'll feel it — *"output landed in a file"* is worth more than *"AI gave a nicely formatted reply in chat."*
 
-#### [04-course-reference.md](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/output/04-course-reference.md) — Course Reference (AI-era view)
+---
 
-In a nutshell: for the key candidates, an **AI-era judgment** on each — what's this course actually worth in 2026? How much could you self-teach with AI? How much needs the classroom and lab? Is this one worth your tuition dollars?
+### 6. Desktop Still Has a Killer Use Case: Mobile
 
-#### [05-advisor-message-draft.md](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/output/05-advisor-message-draft.md) — Email Draft to Academic Advisor
+So with all that CLI praise — is Desktop a dead format? **Not even close.** Desktop has one thing the CLI will *never* do: **your phone.**
 
-In a nutshell: a **send-ready** English email listing every question the AI couldn't resolve on its own and needs the school to confirm. Student literally just changes the salutation and hits send.
+Picture this:
 
-#### [assumptions-and-uncertainties.md](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/output/assumptions-and-uncertainties.md) — Assumptions and Uncertainties
+- You're out for the weekend with just your phone, no laptop in sight.
+- You open Claude Desktop on your phone.
+- Your repo is already wired up to GitHub.
+- You message: *"Go fix that bug from yesterday, add a test, open a PR."* Then you lock your phone.
+- That task gets handed off to **Anthropic's cloud machines** — they clone your repo, run Claude Code on it end-to-end, and push the changes back to GitHub.
+- Half an hour later your phone buzzes: PR's up. Glance at the diff — merge it into `main` if it looks good, or kick it back for another round.
 
-In a nutshell: an **honest "audit log"** — every assumption the recommendation rests on, and every place where the AI is genuinely guessing. This is **the AI annotating its own output's confidence**, which is the single best signal of whether an AI deliverable is trustworthy.
+**You never touched a computer. Never typed a command.** That's Desktop's killer scenario — **dead time + remote execution**. There's nothing the CLI can do for you when you're standing in line at the coffee shop.
 
-> **Recommendation:** At minimum, read `01-decision-report.md` and `assumptions-and-uncertainties.md` cover to cover. The first shows you what "shipped quality" looks like; the second shows you how a careful AI run **labels its own uncertainty** — which is the litmus test for whether you can trust an AI output.
+> **Key insight:** Don't treat this as either/or. Desktop and the CLI are **complementary**, not rivals. Once you're shipping real work, you'll use both — heavy lifting in the CLI, quick ideas and on-the-go stuff in Desktop or the mobile app.
 
 ---
 
 ## Reflection: What Did We Learn?
 
-On the surface this lesson did one thing: ran `/course-advisor` and produced a course plan for a UPenn EE sophomore.
+No hands today, but you should walk away with these calls:
 
-Under the hood, four bigger things happened:
-
-- We saw what a skill that **packages domain expertise** actually looks like — not "one prompt," but a full **process with phases, frameworks, and structured deliverables**
-- We saw that **preparing inputs is its own job**. None of those four documents existed before the student (with AI's help) made them. **The quality of your inputs sets the ceiling for the quality of your output**
-- We watched the AI **refuse to give an answer right away** — it disambiguates first, reasons next, then ships structured outputs. That's the real cadence for serious information work
-- We saw the actual difference between Code tab and Chat tab: **it writes files on your disk**. The output is something you can forward, print, archive, or re-use — not a wall of text in a chat bubble
+- **The AI coding agent space is bigger than Claude Desktop** — Codex, Antigravity, Cursor are all in this race, and every player has both an "app" lane and a "CLI / IDE" lane.
+- **Desktop is for**: lightweight, conversational, no-barrier, mobile. Easy on-ramp, doesn't ask you to know what a terminal is.
+- **CLI is for**: complex tasks, parallel sessions, tight coupling with git and the file system, real productivity. Requires a bit of terminal comfort.
+- **Chat logs are fragile, files are durable** — push the AI to write to files, not just talk in chat.
+- **Once you've finished the Claude Code CLI lessons later in the course, our default environment switches to CLI.** Desktop isn't going away, it's just moving from main stage to supporting role.
 
 ---
 
 ## Mentor's Note
 
-**Why this lesson matters more than the first two:**
+**No tool is "the best" — only "the right one for the job."** Sounds like a fortune cookie, but here's the actual mistake 90% of people make: they learn one tool and use it for everything. When all you have is a hammer, every problem looks like a nail.
 
-Lessons 01 and 02 taught you **how to use the tool**. This lesson teaches you **how to do real work with the tool**. Those are very different skills, and the second one is worth ten times the first.
+I'm having you stop and just read this lesson because I want you to **draw a tool map in your head first**. Desktop occupies a spot on that map. The CLI occupies another spot. When the next lesson starts hitting the CLI, you won't ask *"wait, is Desktop dead now?"* — you'll know exactly **where the boundary between the two tools is**.
 
-99% of people use Claude like this: open the chat box → type a paragraph → read the reply → if it's not great, type another paragraph → eventually close the tab. That's not much different from Googling. Nothing wrong with it, but it's not unlocking anything special.
-
-What actually makes AI do work *for* you is the pattern this lesson showed:
-
-1. **Figure out which categories of information the decision actually needs**
-2. **Prepare that information in a form the AI can digest** (and yes, this step is itself an AI-assisted task)
-3. **Decide up front what shape you want the output in** — the more specific the better. Don't say "help me out." Say "I want a decision report, plus a filtered candidate list, plus an email draft."
-4. **Have the AI follow a framework you (or a real expert) thought through in advance** — instead of improvising
-
-Can you apply that four-step process to picking courses? Yes. To picking a grad program? Yes. To planning a job search? Yes. To researching a startup idea? Yes. **Any information-heavy decision works.** Course planning is just the example we picked because it's a great teaching case — high stakes, lots of moving parts, real-world.
-
-**Things I want you to walk away with:**
-
-- **AI is an amplifier for expertise, not a replacement.** `/course-advisor` is useful because someone (in this case, me) distilled real advising experience into a skill ahead of time. When you use someone else's skill, you're essentially borrowing their expertise — that's the actual value.
-- **Inputs > prompts.** Quit complaining about how generic Claude's answers are. Look at what you gave it first.
-- **The "disambiguation" phase is a gift.** The questions Claude asks you are usually questions you hadn't honestly asked yourself. Even if the final answer is meh, you'll come out of the conversation a lot clearer about your own situation.
-- **Structured output beats one long blob.** Asking for "five distinct documents" forces Claude to keep each dimension clean and gives you pieces you can re-use. Asking for "a summary" gives you one thing you'll skim once and forget.
-- **Skills are something you can write.** `/course-advisor` isn't an Anthropic built-in — it's something we wrote. Once you see how it's structured, you can turn **your own expertise** into a skill and let other people use it. That's what knowledge productization actually looks like in the AI era.
-
-**Next steps:**
-
-When you finish this lesson, take an information project from your own life — picking a grad program, mapping out internships, planning a job-search push, scoping a research project, scoping a side business — and run it through the **same four steps** you saw today. You can use `/course-advisor` as a template, or just open a fresh Claude Code session and walk through it manually. **Don't skip any of the four steps.**
-
-Here's the line I want you to remember: **chatting with Claude all day won't make you better than anyone else. The people who actually know how to put it to work on real information tasks are the real "AI natives" of this era.**
+Going forward, once we shift into CLI mode, that's the default frame I'll teach from. But I'll call Desktop back when it makes sense — *"hey, by the way, this is a thing you could totally do from your phone"* — so the muscle memory stays warm.
 
 ---
 
@@ -280,44 +157,25 @@ Here's the line I want you to remember: **chatting with Claude all day won't mak
 **Branch for this lesson:**
 
 ```
-03-Plan-Your-Semester-With-Claude-Code
+04-Choose-Desktop-Or-CLI
 ```
 
-**Slash command:**
+**Major AI coding agents at a glance (keep this map in your head):**
 
-```
-/course-advisor
-```
+| Vendor | App form | CLI / IDE form |
+|--------|---------|----------------|
+| Anthropic | Claude Desktop | Claude Code (CLI) |
+| OpenAI | ChatGPT Codex | Codex CLI |
+| Google | — | Antigravity |
+| Cursor | — | Cursor (IDE) |
 
-**Recommended session config:**
+**Desktop vs. CLI in one breath:**
 
-- Mode: **Local**
-- Branch: `03-Plan-Your-Semester-With-Claude-Code`
-- Accept edits: **Ask** (default)
-- Model: **Opus** with extended thinking (heavy reasoning task). Sonnet also works to save quota
-- Worktree: off
+- **Desktop** — zero barrier, friendly UI, works on your phone; but the app's framing caps you on big parallel work.
+- **CLI** — flexible, high-productivity, multi-window parallel, lives next to git and your files; but expects a bit of terminal comfort.
 
-**The four input categories (transferable to any info task):**
+**Things to remember:**
 
-- Profile (who you are)
-- Requirements (the rules)
-- Completed / Done (where you've gotten)
-- Pool / Options (what you could do next)
-
-**The four-step methodology (the actual point of this lesson):**
-
-1. Define your information
-2. Prepare your information
-3. Specify your output
-4. Decision logic
-
-**Case-study input documents:**
-
-- [examples/.../01-John-Doe-UPenn-EE-Professional-Development-Plan.md](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/01-John-Doe-UPenn-EE-Professional-Development-Plan.md)
-- [examples/.../02-Degree-Concentrations.md](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/02-Degree-Concentrations.md)
-- [examples/.../03-Penn-Engineering-Freshman-Year-Completed-Courses.md](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/03-Penn-Engineering-Freshman-Year-Completed-Courses.md)
-- [examples/.../04-Course-Catalog-Electrical-Engineering-BSE.md](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/04-Course-Catalog-Electrical-Engineering-BSE.md)
-
-**Case-study output (recommended reading):**
-
-- [examples/.../output/](examples/03-Plan-Your-Semester-With-Claude-Code/upenn-BS-ese/output/)
+- Chat logs vanish when the window closes — **files on disk are the durable output.**
+- Push the AI to **talk less, write more files.**
+- No tool is "the best" — **only the right tool for the job.**

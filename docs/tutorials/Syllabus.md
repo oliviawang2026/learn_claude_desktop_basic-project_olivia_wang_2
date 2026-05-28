@@ -13,3 +13,7 @@ Where Claude Desktop actually outclasses the web version. You clone this repo, o
 ## 03-Plan-Your-Semester-With-Claude-Code
 
 Where you finally put Claude Code to work on something hard. Using a real anonymized UPenn EE student case, you run the `/course-advisor` skill — a packaged academic advisor — against four prepared input documents (profile, degree requirements, completed courses, course pool) and get back six structured deliverables including a decision report and a draft email to the advisor. The real lesson hides in plain sight: a four-step methodology (define information, prepare information, specify output, decision logic) that transfers to any information-heavy decision, not just course planning.
+
+## 04-Choose-Desktop-Or-CLI
+
+A no-hands reading lesson that draws the tool map before we shift gears. You'll learn where Claude Desktop sits among the other major AI coding agents (Codex, Antigravity, Cursor), why every vendor ships both an "app form" and a "CLI / IDE form," and the real trade-offs between the two: Desktop is zero-barrier and works on your phone, while the CLI gives you parallel sessions and tight integration with git. Key principle: chat logs are fragile, files are durable. After the CLI lessons, the default environment shifts from Desktop to CLI.
